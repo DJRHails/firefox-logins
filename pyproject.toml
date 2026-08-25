@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "firefox-logins"
+version = "0.1.0"
+description = "Read and write Firefox saved passwords by driving the browser's own NSS Secret Decoder Ring."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Daniel Hails", email = "firefox-logins@hails.info" },
+]
+keywords = ["firefox", "nss", "logins", "passwords", "credentials", "migration", "browser"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Recovery Tools",
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/DJRHails/firefox-logins"
+Issues = "https://github.com/DJRHails/firefox-logins/issues"
+Source = "https://github.com/DJRHails/firefox-logins"
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "ruff==0.7.4",
+    "ty==0.0.1a4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+firefox_logins = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".data", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "requires_firefox: marks tests that need a real Firefox install and profile (deselect with '-m \"not requires_firefox\"')",
+]
